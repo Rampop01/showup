@@ -25,8 +25,9 @@ const all: Record<NetworkKey, Network> = {
     key: "aevum",
     label: "Aevum testnet",
     chain: aevumTestnet,
-    showup: address(process.env.NEXT_PUBLIC_SHOWUP_AEVUM),
-    deployBlock: block(process.env.NEXT_PUBLIC_DEPLOY_BLOCK_AEVUM),
+    // Public deployment on Aevum testnet; the env var overrides it.
+    showup: address(process.env.NEXT_PUBLIC_SHOWUP_AEVUM) ?? "0x9FC1adCE9Ef4b4d89f00341eCdB2543Fa1364E17",
+    deployBlock: block(process.env.NEXT_PUBLIC_DEPLOY_BLOCK_AEVUM) ?? 5366729n,
     hasExplorer: true,
   },
   fork: {
