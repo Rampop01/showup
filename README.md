@@ -5,7 +5,7 @@
 Guests lock a small deposit to RSVP. The moment they're scanned at the door, it comes back. After the event, the deposits of everyone who didn't come are split between everyone who did. The money sits in a contract the whole time, never with the host.
 
 - **Contract (Aevum testnet, chain 44005):** [`0x9FC1adCE9Ef4b4d89f00341eCdB2543Fa1364E17`](https://explorer-test.qday.info/address/0x9FC1adCE9Ef4b4d89f00341eCdB2543Fa1364E17)
-- **Live app:** _added after deploy_
+- **Live app:** https://showup-two-ivory.vercel.app
 - **Demo video:** _added after recording_
 
 ---

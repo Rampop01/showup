@@ -84,7 +84,7 @@ if (process.argv[2] === "setup") {
   const door = generatePrivateKey();
   const doorAcct = privateKeyToAccount(door);
   const start = BigInt(Math.floor(Date.now() / 1000) + 300);
-  const r = await send({ address: SHOWUP, abi, functionName: "createEvent", args: ["Showup end-to-end check", "Aevum testnet", start, start + 600n, deposit, 10, doorAcct.address] });
+  const r = await send({ address: SHOWUP, abi, functionName: "createEvent", args: [process.env.TITLE ?? "Showup end-to-end check", process.env.VENUE ?? "Aevum testnet", start, start + 600n, deposit, 10, doorAcct.address] });
   const id = parseEventLogs({ abi, eventName: "EventCreated", logs: r.logs })[0].args.eventId;
   console.log(`  create  ${r.transactionHash} -> event ${id}`);
   writeFileSync(`${guestFile}.door-${id}`, door, { mode: 0o600 });
