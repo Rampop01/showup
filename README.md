@@ -46,7 +46,7 @@ An end-to-end run through the app's own relayer. The guest wallets hold **no tQD
 | Guest A RSVPs (gasless) | [`0x611feeba…4f6e43`](https://explorer-test.qday.info/tx/0x611feebad6a1dafca4c4e50fda937521b7a448a8e51d4865f5ec8af3384f6e43) |
 | Guest B RSVPs (gasless) | [`0x6c87f0fe…039a5a`](https://explorer-test.qday.info/tx/0x6c87f0fecc7fdefadd7983bb161d9728befedd5b9eab1526f4d22a2f8d039a5a) |
 | Door scans guest A, deposit returned | [`0x1c371946…25cf5d0`](https://explorer-test.qday.info/tx/0x1c37194627fa63f0cf9b1390f18467da3b8060ca7ec3707ef590d652125cf5d0) |
-| Guest A claims guest B's deposit | _pending_ |
+| Guest A claims guest B's deposit (+1 tUSD8) | [`0x33fe922c…1f8ae5`](https://explorer-test.qday.info/tx/0x33fe922cc754cba8ae48dbf58b88dd2f260382da1adbad49c645ada2721f8ae5) |
 
 ## Try it
 
