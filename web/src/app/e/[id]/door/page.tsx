@@ -182,7 +182,7 @@ export default function DoorPage() {
 
         <div className="counter">
           <div><div className="k">Checked in</div><div className="v num">{event?.arrived ?? "–"}</div></div>
-          <div><div className="k">Still to come</div><div className="v num">{event ? event.going - event.arrived : "–"}</div></div>
+          <div><div className="k">To come</div><div className="v num">{event ? event.going - event.arrived : "–"}</div></div>
           <div><div className="k">Deposit</div><div className="v num">{event ? money(event.deposit) : "–"}</div></div>
         </div>
 

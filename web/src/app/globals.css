@@ -294,3 +294,6 @@ label.field .hint { font-weight: 400; color: var(--muted); font-size: 13px; }
 /* grid children may shrink below their content, so long titles and addresses wrap instead of widening the page */
 .event-hero > *, .split > *, .hero > *, .stack > * { min-width: 0; }
 .event-meta span { flex-wrap: wrap; }
+.btn { white-space: nowrap; }
+.door .counter div { display: flex; flex-direction: column; justify-content: space-between; }
+.door .counter .k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
