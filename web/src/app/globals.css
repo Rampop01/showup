@@ -297,3 +297,4 @@ label.field .hint { font-weight: 400; color: var(--muted); font-size: 13px; }
 .btn { white-space: nowrap; }
 .door .counter div { display: flex; flex-direction: column; justify-content: space-between; }
 .door .counter .k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.door-result.overlay { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 2; box-shadow: 0 16px 40px rgba(0,0,0,.45); }

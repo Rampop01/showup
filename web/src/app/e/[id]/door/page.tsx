@@ -34,6 +34,7 @@ export default function DoorPage() {
   const streamRef = useRef<MediaStream | null>(null);
   const busyRef = useRef(false);
   const recent = useRef(new Map<string, number>());
+  const admitted = useRef(new Map<string, number>());
 
   // The door key arrives in the #fragment (volunteer link) or sits in this browser (host's device).
   useEffect(() => {
@@ -57,6 +58,9 @@ export default function DoorPage() {
       const k = guest.toLowerCase();
       const last = recent.current.get(k);
       if (last && Date.now() - last < 5000) return; // the same QR stays in frame for a while
+      // A guest we just let in may still be standing in front of the camera: keep the welcome on screen.
+      const admittedAt = admitted.current.get(k);
+      if (admittedAt && Date.now() - admittedAt < 120_000) return;
       recent.current.set(k, Date.now());
       busyRef.current = true;
       setResult({ kind: "wait", title: "Checking…", detail: short(guest), guest });
@@ -77,6 +81,7 @@ export default function DoorPage() {
           message: { eventId: event.id, guest },
         });
         await relay(net.chain.id, { action: "checkin", eventId: event.id, guest, doorSig });
+        admitted.current.set(k, Date.now());
         setResult({ kind: "ok", title: "Welcome in!", detail: `${money(event.deposit)} tUSD8 is on its way back to ${short(guest)}.`, guest });
         if (navigator.vibrate) navigator.vibrate(120);
         void refetch();
@@ -207,14 +212,13 @@ export default function DoorPage() {
               </div>
             </div>
           )}
+          {result && (
+            <div className={`door-result overlay ${result.kind}`} key={`${result.kind}${result.title}${result.guest}`} role="status" aria-live="polite">
+              <div className="ic">{result.kind === "ok" ? <CheckIcon /> : result.kind === "no" ? <XIcon /> : <span className="spinner" />}</div>
+              <div><h3>{result.title}</h3><p>{result.detail}</p></div>
+            </div>
+          )}
         </div>
-
-        {result && (
-          <div className={`door-result ${result.kind}`} key={`${result.title}${result.guest}${Date.now() >> 12}`} role="status" aria-live="polite">
-            <div className="ic">{result.kind === "ok" ? <CheckIcon /> : result.kind === "no" ? <XIcon /> : <span className="spinner" />}</div>
-            <div><h3>{result.title}</h3><p>{result.detail}</p></div>
-          </div>
-        )}
 
         {keyMatches && (
           <details style={{ background: "#221f19", borderRadius: 16, padding: "14px 16px" }}>
