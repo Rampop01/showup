@@ -8,6 +8,8 @@ Guests lock a small deposit to RSVP. The moment they're scanned at the door, it 
 - **Live app:** https://showup-two-ivory.vercel.app
 - **Demo video:** https://youtu.be/pB3AG8YKEaU
 
+> **How the video was made.** It is the live app on Aevum testnet, and every transaction in it is real. To record it in one take, the browser was driven by a script: the wallet popup is a scripted test wallet rather than MetaMask, and the door scanner's camera was fed a video of the guest's QR pass (the app still decoded it, signed the check-in and sent it on-chain). The "after the event" scene shows an earlier event (SU-002, *Live relayer check*), because the event created on camera runs for 3 hours.
+
 ## Contents
 
 - [The problem](#the-problem) · [What Showup does](#what-showup-does) · [User flow](#user-flow)
@@ -246,7 +248,7 @@ Transactions are legacy (Aevum has no EIP-1559).
 
 ```
 contracts/src/Showup.sol           the contract
-contracts/test/Showup.t.sol        20 unit tests + a fuzz test of the contract's balance
+contracts/test/Showup.t.sol        19 unit tests + a fuzz test of the contract's balance
 contracts/test/fork/               the whole flow against the REAL tUSD8 on a fork of Aevum
 contracts/script/Deploy.s.sol      deploys Showup (MockUSD8 too on a local chain)
 packages/aevum/                    chain config, tUSD8 + EIP-3009 helpers, generated Showup ABI
