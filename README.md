@@ -27,6 +27,44 @@ If the host cancels, or the event ends with nobody checked in, everyone takes th
 
 The host never receives a deposit, so a host has no reason to hope people stay home. Guests who come lose nothing and get a little extra. Guests who flake pay the people who showed up.
 
+## User flow
+
+**1. Find or host an event.** The home page lists upcoming events. Each card shows the deposit and how many people are going.
+
+![Home page](docs/screens/01-home.jpg)
+
+**2. Host creates the event.** Name, venue, start time, length, capacity and deposit (0.5 to 5 tUSD8). The ticket preview updates as you type. Creating is one transaction, and the only one the host pays gas for. The browser also makes a door key for the scanner.
+
+![Host form](docs/screens/02-host-form.jpg)
+
+**3. The event is live.** The host gets an invite link to share, a door scanner, and a door link for volunteers. Going, checked in, still locked and bonus per guest update live from the chain.
+
+![Event created](docs/screens/03-event-live.jpg)
+
+**4. Guest RSVPs with one signature.** The guest opens the invite link, connects a wallet and signs one tUSD8 authorization for exactly the deposit. No gas: the relayer sends it. The deposit is now locked in the contract.
+
+![Guest signs the RSVP](docs/screens/04-rsvp-sign.jpg)
+
+**5. Guest gets a door pass.** Their event page turns into a QR pass.
+
+![Door pass](docs/screens/05-door-pass.jpg)
+
+**6. Door scan.** On event day the host, or a volunteer with the door link, opens the scanner and points the phone at the pass. The door key signs the check-in and the contract sends the deposit back at once.
+
+![Door scanner admits the guest](docs/screens/06-door-scan.jpg)
+
+**7. Guest is refunded.** The guest's page turns green: "You showed up", and the deposit is back in their wallet.
+
+![Guest refunded](docs/screens/07-refunded.jpg)
+
+**8. After the event, no-shows pay the people who came.** Everyone who checked in claims an equal share of the no-shows' deposits. Here one guest came and one didn't, so the guest who came gets 1 tUSD8 back plus 1 tUSD8 bonus.
+
+![Claim the no-show pool](docs/screens/08-claim.jpg)
+
+**9. Everything is on Aevum.** Every RSVP, check-in and payout is a transaction to the Showup contract, viewable on the QDay explorer.
+
+![Showup contract on the QDay explorer](docs/screens/09-explorer.jpg)
+
 ## Why it needs a chain
 
 The whole product is "a deposit you can trust to come back." With a person or a company holding it, you have to trust them. Here:
