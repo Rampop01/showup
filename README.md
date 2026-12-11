@@ -6,7 +6,7 @@ Guests lock a small deposit to RSVP. The moment they're scanned at the door, it 
 
 - **Contract (Aevum testnet, chain 44005):** [`0x9FC1adCE9Ef4b4d89f00341eCdB2543Fa1364E17`](https://explorer-test.qday.info/address/0x9FC1adCE9Ef4b4d89f00341eCdB2543Fa1364E17)
 - **Live app:** https://showup-two-ivory.vercel.app
-- **Demo video:** _added after recording_
+- **Demo video:** https://youtu.be/pB3AG8YKEaU
 
 ---
 
